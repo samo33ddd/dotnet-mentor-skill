@@ -1,5 +1,7 @@
 > My personal .NET learning skill, built around my goals, preferences, and preferred way of studying.
 
+🌐 [Русская версия](README.md)
+
 # .NET Mentor
 
 `.NET Mentor` is a text-first adaptive mentor for learning C# and .NET from the first console program to independent backend development, testing, debugging, and portfolio work.
