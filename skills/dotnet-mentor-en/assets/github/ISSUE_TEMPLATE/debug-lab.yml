@@ -1,0 +1,30 @@
+name: Mistake or debugging lab
+description: Prove a root cause and protect against recurrence
+title: "[Debugging]: "
+labels:
+  - debugging
+body:
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Exact symptom
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis and one experiment
+  - type: textarea
+    id: cause
+    attributes:
+      label: Proven cause
+  - type: textarea
+    id: verification
+    attributes:
+      label: Fix and verification

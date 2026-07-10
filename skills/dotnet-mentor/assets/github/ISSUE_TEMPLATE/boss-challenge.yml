@@ -1,0 +1,32 @@
+name: Итоговое испытание
+description: Соединить уже знакомые темы в задаче этапа
+title: "[Испытание]: "
+labels:
+  - boss-challenge
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Сценарий
+    validations:
+      required: true
+  - type: textarea
+    id: known_topics
+    attributes:
+      label: Уже знакомые темы
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+    validations:
+      required: true
+  - type: textarea
+    id: decomposition
+    attributes:
+      label: Самостоятельная декомпозиция
+  - type: textarea
+    id: result
+    attributes:
+      label: Итог, авторство и помощь

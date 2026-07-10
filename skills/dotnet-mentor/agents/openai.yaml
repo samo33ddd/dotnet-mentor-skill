@@ -1,0 +1,4 @@
+interface:
+  display_name: ".NET Mentor"
+  short_description: "Текстовый наставник по C# и .NET"
+  default_prompt: "Используй $dotnet-mentor, чтобы продолжить обучение C# и .NET с одним источником теории, самостоятельной практикой и проверкой результата."

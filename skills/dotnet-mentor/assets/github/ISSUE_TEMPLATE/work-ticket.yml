@@ -1,0 +1,34 @@
+name: Рабочая задача
+description: Реалистичное требование без подсказки технологии решения
+title: "[Задача]: "
+labels:
+  - work-ticket
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Пользовательская потребность
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Ограничения
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Не входит в задачу
+  - type: textarea
+    id: questions
+    attributes:
+      label: Вопросы перед реализацией
+  - type: textarea
+    id: verification
+    attributes:
+      label: Как проверить

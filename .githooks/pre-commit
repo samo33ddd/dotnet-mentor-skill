@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+cd "$root"
+
+git diff --cached --check
+python3 -m unittest discover -s tests -v
+python3 scripts/validate_skill.py . --strict

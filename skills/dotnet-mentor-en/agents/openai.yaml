@@ -1,0 +1,4 @@
+interface:
+  display_name: ".NET Mentor — English"
+  short_description: "Text-first C# and .NET learning mentor"
+  default_prompt: "Use $dotnet-mentor-en to continue learning C# and .NET with one theory source, independent practice, and verified evidence."

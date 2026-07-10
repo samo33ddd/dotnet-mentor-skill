@@ -1,0 +1,40 @@
+name: Learning topic
+description: Learn a topic and prove it through independent practice
+title: "[Learning]: "
+labels:
+  - learning
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Measurable outcome
+    validations:
+      required: true
+  - type: textarea
+    id: theory
+    attributes:
+      label: One theory source
+    validations:
+      required: true
+  - type: textarea
+    id: practice
+    attributes:
+      label: Independent practice
+      value: |
+        - [ ] Explain in my own words
+        - [ ] Design test cases
+        - [ ] Write the solution
+        - [ ] Run and verify
+        - [ ] Record the outcome and next action
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and reflection

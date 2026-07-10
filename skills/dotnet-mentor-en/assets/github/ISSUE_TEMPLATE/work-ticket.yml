@@ -1,0 +1,34 @@
+name: Work ticket
+description: Realistic requirement without prescribing the implementation
+title: "[Ticket]: "
+labels:
+  - work-ticket
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: User need
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: questions
+    attributes:
+      label: Questions before implementation
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification

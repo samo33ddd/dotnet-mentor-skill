@@ -1,0 +1,28 @@
+name: Ошибка навыка
+description: Сообщить о неправильном поведении, структуре или проверке
+title: "[Ошибка]: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Сценарий и запрос
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактическое поведение
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Среда и версия

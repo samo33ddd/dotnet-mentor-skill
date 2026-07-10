@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+temporary_directory="$(mktemp -d)"
+trap 'rm -rf "$temporary_directory"' EXIT
+cd "$root"
+
+python3 -m unittest discover -s tests -v
+python3 scripts/validate_skill.py . --strict
+python3 scripts/build_release.py --output-dir "$temporary_directory"

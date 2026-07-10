@@ -1,0 +1,41 @@
+name: Учебная тема
+description: Изучить тему и подтвердить её самостоятельной практикой
+title: "[Учёба]: "
+labels:
+  - learning
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Тема
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Измеримый результат
+      description: Что я смогу сделать после задачи?
+    validations:
+      required: true
+  - type: textarea
+    id: theory
+    attributes:
+      label: Один источник теории
+    validations:
+      required: true
+  - type: textarea
+    id: practice
+    attributes:
+      label: Самостоятельная практика
+      value: |
+        - [ ] Объяснить тему своими словами
+        - [ ] Придумать проверочные случаи
+        - [ ] Написать решение
+        - [ ] Запустить и проверить
+        - [ ] Записать итог и следующий шаг
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Доказательство и итог

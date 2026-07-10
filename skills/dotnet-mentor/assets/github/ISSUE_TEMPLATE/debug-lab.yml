@@ -1,0 +1,30 @@
+name: Ошибка или лаборатория по отладке
+description: Доказать причину ошибки и защититься от повторения
+title: "[Отладка]: "
+labels:
+  - debugging
+body:
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Точный симптом
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Как воспроизвести
+    validations:
+      required: true
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Гипотеза и один опыт
+  - type: textarea
+    id: cause
+    attributes:
+      label: Доказанная причина
+  - type: textarea
+    id: verification
+    attributes:
+      label: Исправление и повторная проверка

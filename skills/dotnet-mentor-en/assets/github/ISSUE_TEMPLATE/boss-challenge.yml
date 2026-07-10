@@ -1,0 +1,32 @@
+name: Stage challenge
+description: Combine previously learned topics in one assessment
+title: "[Challenge]: "
+labels:
+  - boss-challenge
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario
+    validations:
+      required: true
+  - type: textarea
+    id: known_topics
+    attributes:
+      label: Already learned topics
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: decomposition
+    attributes:
+      label: Independent decomposition
+  - type: textarea
+    id: result
+    attributes:
+      label: Result, authorship, and assistance

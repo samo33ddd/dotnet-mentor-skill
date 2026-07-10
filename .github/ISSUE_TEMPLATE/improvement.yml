@@ -1,0 +1,22 @@
+name: Улучшение
+description: Предложить новый учебный сценарий или уточнение поведения
+title: "[Улучшение]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какая учебная проблема не решена
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Пример запроса и ожидаемого поведения
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: Риски перегруза или ложного прогресса
