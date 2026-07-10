@@ -201,9 +201,9 @@ python3 scripts/install_hooks.py --remove
 Сборщик создаёт три воспроизводимых архива:
 
 ```text
-dotnet-mentor-1.0.0.zip
-dotnet-mentor-ru-1.0.0.zip
-dotnet-mentor-en-1.0.0.zip
+dotnet-mentor-1.0.1.zip
+dotnet-mentor-ru-1.0.1.zip
+dotnet-mentor-en-1.0.1.zip
 ```
 
 Полный архив содержит репозиторий разработки. Языковые архивы содержат только устанавливаемые файлы соответствующего навыка.

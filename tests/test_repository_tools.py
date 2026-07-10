@@ -11,6 +11,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 
 
 def run_script(name: str, *arguments: str, cwd: Path = ROOT) -> subprocess.CompletedProcess[str]:
@@ -139,6 +140,25 @@ class RepositoryToolsTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("resource review date is stale", result.stdout + result.stderr)
 
+    def test_validator_rejects_pip_cache_without_dependency_path(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            temporary_root = Path(temporary_directory) / "repository"
+            shutil.copytree(ROOT, temporary_root, ignore=shutil.ignore_patterns(".git", "dist", "__pycache__"))
+            workflow = temporary_root / ".github" / "workflows" / "validate.yml"
+            workflow.write_text(
+                workflow.read_text(encoding="utf-8").replace(
+                    "          cache-dependency-path: requirements-dev.txt\n",
+                    "",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+
+            result = run_script("validate_skill.py", str(temporary_root), "--strict")
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("pip cache requires cache-dependency-path", result.stdout + result.stderr)
+
     def test_builder_creates_reproducible_safe_archives(self) -> None:
         with tempfile.TemporaryDirectory() as first_directory, tempfile.TemporaryDirectory() as second_directory:
             first_output = Path(first_directory)
@@ -151,9 +171,9 @@ class RepositoryToolsTests(unittest.TestCase):
             self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
 
             expected_names = {
-                "dotnet-mentor-1.0.0.zip",
-                "dotnet-mentor-ru-1.0.0.zip",
-                "dotnet-mentor-en-1.0.0.zip",
+                f"dotnet-mentor-{VERSION}.zip",
+                f"dotnet-mentor-ru-{VERSION}.zip",
+                f"dotnet-mentor-en-{VERSION}.zip",
             }
             self.assertEqual({path.name for path in first_output.glob("*.zip")}, expected_names)
             self.assertEqual({path.name for path in second_output.glob("*.zip")}, expected_names)
@@ -231,8 +251,8 @@ class RepositoryToolsTests(unittest.TestCase):
         self.assertEqual(restored.stdout.strip(), "custom-hooks")
 
     def test_release_tag_must_match_version(self) -> None:
-        matching = run_script("check_release_tag.py", "v1.0.0")
-        mismatching = run_script("check_release_tag.py", "v1.1.0")
+        matching = run_script("check_release_tag.py", f"v{VERSION}")
+        mismatching = run_script("check_release_tag.py", "v999.0.0")
 
         self.assertEqual(matching.returncode, 0, matching.stdout + matching.stderr)
         self.assertNotEqual(mismatching.returncode, 0)
@@ -270,10 +290,10 @@ class RepositoryToolsTests(unittest.TestCase):
             )
 
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            archive_path = Path(output_directory) / "dotnet-mentor-1.0.0.zip"
+            archive_path = Path(output_directory) / f"dotnet-mentor-{VERSION}.zip"
             with zipfile.ZipFile(archive_path) as archive:
                 self.assertFalse(any(member.endswith("/.env") for member in archive.namelist()))
-            for archive_name in ("dotnet-mentor-ru-1.0.0.zip", "dotnet-mentor-en-1.0.0.zip"):
+            for archive_name in (f"dotnet-mentor-ru-{VERSION}.zip", f"dotnet-mentor-en-{VERSION}.zip"):
                 with zipfile.ZipFile(Path(output_directory) / archive_name) as archive:
                     self.assertFalse(any(member.endswith("/private-note.txt") for member in archive.namelist()))
 

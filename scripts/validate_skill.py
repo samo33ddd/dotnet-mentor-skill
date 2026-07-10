@@ -87,6 +87,7 @@ class Validator:
             self.validate_skill(skill_path)
         self.validate_skill_parity(*skill_paths)
         self.validate_evals()
+        self.validate_workflows()
         self.validate_markdown()
         self.validate_repository_hygiene()
 
@@ -303,6 +304,41 @@ class Validator:
 
         if case_sets.get("ru") != case_sets.get("en"):
             self.error("Russian and English eval suites must contain the same ids")
+
+    def validate_workflows(self) -> None:
+        workflow_directory = self.root / ".github" / "workflows"
+        for path in sorted(workflow_directory.glob("*.yml")):
+            workflow = self.load_yaml(path)
+            jobs = workflow.get("jobs") if isinstance(workflow, dict) else None
+            if not isinstance(jobs, dict):
+                self.error(f"{path.relative_to(self.root)} must contain jobs")
+                continue
+            for job_name, job in jobs.items():
+                steps = job.get("steps") if isinstance(job, dict) else None
+                if not isinstance(steps, list):
+                    continue
+                for index, step in enumerate(steps):
+                    if not isinstance(step, dict):
+                        continue
+                    uses = step.get("uses")
+                    options = step.get("with")
+                    if not isinstance(uses, str) or not uses.startswith("actions/setup-python@"):
+                        continue
+                    if not isinstance(options, dict) or options.get("cache") != "pip":
+                        continue
+                    dependency_path = options.get("cache-dependency-path")
+                    if not isinstance(dependency_path, str) or not dependency_path.strip():
+                        self.error(
+                            f"{path.relative_to(self.root)} job {job_name} step {index}: "
+                            "pip cache requires cache-dependency-path"
+                        )
+                        continue
+                    for relative_path in dependency_path.splitlines():
+                        relative_path = relative_path.strip()
+                        if relative_path and not (self.root / relative_path).is_file():
+                            self.error(
+                                f"{path.relative_to(self.root)} cache dependency does not exist: {relative_path}"
+                            )
 
     def validate_markdown(self) -> None:
         for path in sorted(self.root.rglob("*.md")):

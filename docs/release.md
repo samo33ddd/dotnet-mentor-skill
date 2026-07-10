@@ -17,8 +17,8 @@ python3 scripts/build_release.py --output-dir dist
 ## Тег
 
 ```bash
-git tag -a v1.0.0 -m "Первый публичный выпуск"
-git push origin v1.0.0
+git tag -a v1.0.1 -m "Исправить проверку GitHub Actions"
+git push origin v1.0.1
 ```
 
 Тег запускает GitHub Actions, который проверяет репозиторий и сохраняет архивы как артефакты. Создание публичного GitHub Release остаётся явным действием владельца.
